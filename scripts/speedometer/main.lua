@@ -297,6 +297,7 @@ local peak, brake = 0, 0  -- the bar the speed last reached, sinking slowly; and
 local sweep_at, page_at, page_was = -1e9, -1e9, nil  -- when the bar appeared, and when the panel last changed page
 local boost, boost_at = 0, 0  -- 0 to 1: how hard the vehicle is pulling forwards right now
 
+local health_logged = false
 local function measure(v, now, dt)
   local speed = vh.native("ENTITY::GET_ENTITY_SPEED", v)
   if speed ~= speed then return end
@@ -341,8 +342,20 @@ local function measure(v, now, dt)
 
   if now - s.slow_at >= 250 then  -- what need not be asked every frame
     s.slow_at = now
-    local function health(name) return math.max(0, math.min(1, try(1000, "VEHICLE::GET_VEHICLE_" .. name .. "_HEALTH", v) / 1000)) end
-    s.engine, s.body, s.flat = health("ENGINE"), health("BODY"), 0
+    -- This game was seen answering 0 for an unharmed car. Earlier games of the engine count health to 1000, so a
+    -- reading up to 1 is taken as a share of 1, and two noughts at once as "the game does not tell".
+    local function health(name)
+      local raw = tonumber(try(1000, "VEHICLE::GET_VEHICLE_" .. name .. "_HEALTH", v)) or 0
+      return math.max(0, math.min(1, raw > 1.5 and raw / 1000 or raw)), raw
+    end
+    local engine, raw_engine = health("ENGINE")
+    local body, raw_body = health("BODY")
+    if not health_logged then
+      health_logged = true
+      vh.log("health reads: engine " .. tostring(raw_engine) .. ", body " .. tostring(raw_body))
+    end
+    if engine == 0 and body == 0 then engine, body = nil, nil end
+    s.engine, s.body, s.flat = engine, body, 0
     for i = 0, 5 do if try(false, "VEHICLE::IS_VEHICLE_TYRE_BURST", v, i, false) then s.flat = s.flat + 1 end end
     if not try(false, "ENTITY::IS_ENTITY_IN_AIR", v) then s.air_at = nil else s.air_at = s.air_at or now end
     s.height = s.air_at and now - s.air_at > 1500 and try(false, "ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND", v, false)
@@ -364,7 +377,7 @@ local function rows(unit)
     return "Last / best", {row("0–" .. a, "0-" .. a .. unit.name, "%.2f"), row("0–" .. b, "0-" .. b .. unit.name, "%.2f"),
       row("1/4 mi", "quarter", "%.2f"), row(a .. "–0", "brake" .. unit.name, "%.0f " .. unit.high_name, unit.high)}
   elseif shown_page == 3 then
-    local function percent(v) return string.format("%.0f %%", v * 100) end
+    local function percent(v) return v and string.format("%.0f %%", v * 100) or "–" end
     return "Vehicle", {{"Engine", percent(s.engine)}, {"Body", percent(s.body)},
       {"Tyres", s.flat == 0 and "OK" or s.flat .. " flat"}, {"Odometer", far(s.best.odo)}}
   end

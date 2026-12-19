@@ -3,6 +3,7 @@ local dir = arg[1]
 local now, speed, drawn, kept, cfg = 0, 0, {}, {}, nil
 local car, me = {}, {}
 acts = {}
+eng, bod = 1000, 1000
 local N = {
   ["PLAYER::PLAYER_PED_ID"] = function() return me end,
   ["PED::GET_VEHICLE_PED_IS_USING"] = function() return car end,
@@ -13,6 +14,7 @@ local N = {
   ["CLOCK::GET_CLOCK_HOURS"] = function() return 22 end,
   ["GRAPHICS::_GET_ASPECT_RATIO"] = function() return 3440 / 1440 end,
   ["VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED"] = function() return 60 end,
+  ["VEHICLE::GET_VEHICLE_ENGINE_HEALTH"] = function() return eng end, ["VEHICLE::GET_VEHICLE_BODY_HEALTH"] = function() return bod end,
 }
 local frame
 vh = {
@@ -69,6 +71,10 @@ local _, py1, _, py2 = bounds(polys()[6][3])
 check("the panel sits above the pill", py2 < y1 and py1 > 0.8)
 key = "F7" run(300) check("again: the next page", said("LAST / BEST") and said("1/4 MI") and said("BEST"))
 key = "F7" run(300) check("again: the vehicle page", said("VEHICLE") and said("ODOMETER"))
+check("whole health counted to 1000", said("^100 %%$"))
+eng, bod = 0, 0 run(400) check("two noughts: the game does not tell, so a dash and no 0 %", said("^–$") and not said("^0 %%$"))
+eng, bod = 0.5, 750 run(400) check("health as a share of 1, or counted to 1000", said("^50 %%$") and said("^75 %%$"))
+eng, bod = 1000, 1000
 key = "F7" run(600) check("again: closed", count("poly") == 4 and not said("VEHICLE"))
 cfg.key = "Off" key = "F7" run(300) check("the key can be turned off", count("poly") == 4)
 cfg.raise = "15 %" run(40) check("Raise lifts it", select(4, bounds(polys()[3][3])) < 0.86)
