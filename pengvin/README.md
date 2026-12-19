@@ -2,7 +2,7 @@
 
 The slim speedometer as a native PengVIn mod: speed, a row of bars, the title's own gear and revs, and a trip panel.
 
-- **F8**, or both sticks pressed in, opens the panel and steps through its pages: trip, last / best times, vehicle.
+- **F8**, or RB + D-pad down, opens the panel and steps through its pages: trip, last / best times, vehicle.
   Rebind it under Pause → Settings → PengVIn → Mods.
 - Settings (same place): show, units, size, colours, speed warning, raise.
 - Gear and revs are read from the title's memory (build 1.0.2.1); elsewhere they are estimated from the speed.

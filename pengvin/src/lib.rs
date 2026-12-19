@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use logic::{Drivetrain, Mem, Times, Trip};
 use pengvin_mod::actions::{ActionId, KeyChord, PadChord};
 use pengvin_mod::hooks::{Memory, Natives};
-use pengvin_mod::input::{PAD_LEFT_THUMB, PAD_RIGHT_THUMB, VK_F8};
+use pengvin_mod::input::{PAD_DPAD_DOWN, PAD_RIGHT_SHOULDER, VK_F8};
 use pengvin_mod::overlay::Overlay;
 use pengvin_mod::{Host, LogLevel, NativeMod, declare_mod};
 
@@ -260,7 +260,7 @@ impl NativeMod for Speedo {
             .action("panel", "Panel: open, next page, close")
             .description("Opens the trip panel above the bar and steps through its pages.")
             .default_key(KeyChord::new(VK_F8, 0))
-            .default_pad(PadChord::new(PAD_LEFT_THUMB | PAD_RIGHT_THUMB))
+            .default_pad(PadChord::new(PAD_RIGHT_SHOULDER | PAD_DPAD_DOWN))
             .on_trigger(on_panel, std::ptr::from_ref(self) as usize)
             .ok_or("the panel action could not be registered")?;
         Ok(())
