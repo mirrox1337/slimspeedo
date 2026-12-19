@@ -31,7 +31,7 @@ of the screen, out of the way of the game's own HUD. The same files work on Wind
 
 ## Use
 
-- **F7**, or both sticks pressed in on a pad, opens the trip panel and steps through its pages.
+- **F7**, or RB + D-pad down on a pad, opens the trip panel and steps through its pages.
 - Settings are in ViceMenu > Lua mods > Speedometer. To give a menu row your own key, highlight it and press Home.
 - To remove the mod, delete the `speedometer` folder.
 

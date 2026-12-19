@@ -6,7 +6,7 @@ local cfg = vh.settings({
   {key = "boost", label = "Animate hard acceleration and braking", default = false},
   {key = "unit", label = "Units", default = "km/h", options = {"km/h", "mph"}},
   {key = "knots", label = "Knots in boats", default = true},
-  {key = "pad", label = "Next page on a pad", default = "Both sticks in", options = {"Both sticks in", "LB + RB", "Off"}},
+  {key = "pad", label = "Next page on a pad", default = "RB + D-pad down", options = {"RB + D-pad down", "LB + RB", "Both sticks in", "Off"}},
   {key = "warn", label = "Speed warning", default = "Off", options = {"Off", "50", "70", "90", "110", "130", "160", "200"}},
   {key = "raise", label = "Raise", default = "0 %", options = {"0 %", "5 %", "10 %", "15 %", "20 %", "25 %", "30 %", "40 %"}},
   {key = "size", label = "Size", default = "100 %", options = {"80 %", "100 %", "125 %", "150 %"}},
@@ -122,7 +122,7 @@ local function read_key()
   local ok, pressed = pcall(vh.key_pressed, cfg.key)
   if ok and pressed then expand() end
 end
-local PADS = {["Both sticks in"] = {"ls", "rs"}, ["LB + RB"] = {"lb", "rb"}}
+local PADS = {["RB + D-pad down"] = {"rb", "down"}, ["Both sticks in"] = {"ls", "rs"}, ["LB + RB"] = {"lb", "rb"}}
 local pad_was = false
 local function read_pad()
   local pad, keys = vh.pad(), PADS[cfg.pad]
