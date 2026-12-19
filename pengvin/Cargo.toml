@@ -1,0 +1,17 @@
+# SlimSpeedo as a native PengVIn mod. Not a workspace member; build with
+#   cargo build --release
+# The path below expects PengVIn's source in a folder named PengVIn beside this repository; change it to your checkout.
+[package]
+name = "slimspeedo"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pengvin-mod = { path = "../../PengVIn/crates/pengvin-mod" }
+
+[workspace]

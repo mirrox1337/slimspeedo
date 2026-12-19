@@ -42,6 +42,10 @@ of the screen, out of the way of the game's own HUD. The same files work on Wind
   not look right is ignored, and the mod then estimates them from the speed.
 - Not tested on Windows by the author.
 
+## PengVIn
+
+[pengvin/](pengvin/) holds the same speedometer as a native mod for PengVIn (Linux), written in Rust. See its README.
+
 ## Test
 
 `lua tests/test.lua scripts/speedometer` drives the mod in a stub game and checks what it draws (Lua 5.4).

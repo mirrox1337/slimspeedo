@@ -1,0 +1,6 @@
+name = "SlimSpeedo"
+version = "1.0.0"
+author = "mirrox1337"
+description = "A slim speedometer at the bottom centre: speed, real gear and revs, and a trip panel on F8 or both sticks."
+library = "libslimspeedo.so"
+enabled = true
