@@ -203,6 +203,7 @@ impl Speedo {
         let pair = |last: Option<f32>, best: Option<f32>, suffix: &str| format!("{}  /  {}", time(last, suffix), time(best, suffix));
         let percent = |v: Option<f32>| v.map_or("–".to_owned(), |v| format!("{:.0} %", v * 100.0));
         let (far, far_name) = if self.choice(1) == 1 { (0.000_621_371, "mi") } else { (0.001, "km") };
+        let (high, high_name) = if self.choice(1) == 1 { (3.280_84, " ft") } else { (1.0, " m") };
         let (Times { first, second, quarter, brake }, best) = (s.trip.last, s.trip.best);
         let fast = [(sprints[0] * per).round(), (sprints[1] * per).round()];
         let (title, rows): (&str, [(String, String); 4]) = match s.page {
@@ -216,7 +217,7 @@ impl Speedo {
                 (format!("0–{}", fast[0]), pair(first, best.first, "")),
                 (format!("0–{}", fast[1]), pair(second, best.second, "")),
                 ("1/4 MI".into(), pair(quarter, best.quarter, "")),
-                (format!("{}–0", fast[0]), pair(brake.map(f32::round), best.brake.map(f32::round), " m").replace(".00", "")),
+                (format!("{}–0", fast[0]), pair(brake.map(|v| (v * high).round()), best.brake.map(|v| (v * high).round()), high_name).replace(".00", "")),
             ]),
             _ => ("VEHICLE", [
                 ("ENGINE".into(), percent(s.engine)),
